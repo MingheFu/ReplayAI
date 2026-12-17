@@ -1,0 +1,8 @@
+.venv/
+.cache/
+__pycache__/
+*.mp4
+*.webm
+*.npz
+.DS_Store
+.env
