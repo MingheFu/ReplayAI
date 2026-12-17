@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReplayAI · Film room</title>
+  <link rel="stylesheet" href="/ui/style.css" />
+  <header>
+    <strong><i>◀︎◀︎</i> Replay<span>AI</span></strong
+    ><small>● &nbsp; LOCAL LIBRARY</small
+    ><select id="films" aria-label="Film"></select
+    ><button id="add">＋ Import film</button>
+  </header>
+  <main>
+    <section id="welcome">
+      <svg
+        viewBox="0 0 500 410"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path
+          d="M5 5H495V405H5Z M170 5V195H330V5 M50 5V86A210 210 0 0 0 450 86V5 M220 39H280"
+        />
+        <circle cx="250" cy="195" r="57" />
+        <circle cx="250" cy="55" r="12" />
+        <path d="M197 405a53 53 0 0 1 106 0" />
+        <path
+          stroke="#baff67"
+          stroke-dasharray="6 7"
+          d="M64 287Q194 334 360 227T250 55"
+        />
+        <circle fill="#baff67" cx="64" cy="287" r="10" />
+      </svg>
+      <label>BASKETBALL &nbsp; / &nbsp; FILM ROOM</label>
+      <h1>Find the play.<br /><span>Roll the tape.</span></h1>
+      <p>
+        Search game footage by what you see or what happened.<br />Jump straight
+        to the matching seconds.
+      </p>
+      <button id="sample" class="lime">▶ &nbsp; Try the sample drill</button>
+    </section>
+    <div role="status" id="status"></div>
+    <div id="room" hidden>
+      <form id="search">
+        <input
+          aria-label="Query"
+          id="q"
+          type="search"
+          placeholder="Try “Morgan corner three”"
+        />
+        <select id="mode" aria-label="Search mode">
+          <option value="hybrid">Hybrid</option>
+          <option value="visual">Visual</option>
+          <option value="events">Events</option>
+        </select>
+        <select id="period" aria-label="Period"></select>
+        <button class="lime">Search</button>
+      </form>
+      <div class="grid">
+        <article>
+          <video controls playsinline></video>
+          <div class="line">
+            <label id="stamp"></label><button id="full">Play full film</button>
+          </div>
+          <h2 id="title"></h2>
+          <p id="details"></p>
+        </article>
+        <aside>
+          <div class="line">
+            <label>RANKED MOMENTS</label><small id="count"></small>
+          </div>
+          <div id="hits"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <dialog>
+    <form id="upload">
+      <div class="line">
+        <h2>Import film</h2>
+        <button type="button" id="close">Close</button>
+      </div>
+      <label
+        >MP4 VIDEO<input required name="video" type="file" accept="video/mp4"
+      /></label>
+      <label
+        >EVENTS CSV · OPTIONAL<input id="csv" type="file" accept=".csv"
+      /></label>
+      <p>
+        Columns in order — seconds, period, description.<br />Use elapsed video
+        time.
+      </p>
+      <label
+        >FRAME INTERVAL
+        <select name="step">
+          <option value="1">1 second</option>
+          <option selected value="2">2 seconds</option>
+          <option value="5">5 seconds</option>
+        </select></label
+      >
+      <button class="lime">Index film →</button>
+    </form>
+  </dialog>
+  <script src="/ui/main.js"></script>
+</html>
